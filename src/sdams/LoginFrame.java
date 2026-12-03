@@ -49,11 +49,11 @@ public class LoginFrame extends javax.swing.JFrame {
 
         pnlHeader.setBackground(new java.awt.Color(43, 43, 43));
 
-        lblHeaderLeft.setFont(new java.awt.Font("SansSerif", 1, 20)); // NOI18N
+        lblHeaderLeft.setFont(new java.awt.Font("SansSerif", 1, 24)); // NOI18N
         lblHeaderLeft.setForeground(new java.awt.Color(255, 255, 255));
         lblHeaderLeft.setText("Self Defence Academy");
 
-        lblHeaderRight.setFont(new java.awt.Font("SansSerif", 1, 14)); // NOI18N
+        lblHeaderRight.setFont(new java.awt.Font("SansSerif", 1, 18)); // NOI18N
         lblHeaderRight.setForeground(new java.awt.Color(255, 255, 255));
         lblHeaderRight.setText("Management System");
 
@@ -64,7 +64,7 @@ public class LoginFrame extends javax.swing.JFrame {
             .addGroup(pnlHeaderLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
                 .addComponent(lblHeaderLeft)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 123, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 124, Short.MAX_VALUE)
                 .addComponent(lblHeaderRight)
                 .addGap(25, 25, 25))
         );
@@ -78,16 +78,25 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addGap(25, 25, 25))
         );
 
+        lblUserID.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         lblUserID.setText("User ID:");
 
+        txtUserID.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+
+        lblPassword.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
         lblPassword.setText("Password:");
 
+        pwdPassword.setFont(new java.awt.Font("Helvetica Neue", 0, 16)); // NOI18N
+
+        btnLogin.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         btnLogin.setText("Login");
         btnLogin.addActionListener(this::btnLoginActionPerformed);
 
+        btnClear.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         btnClear.setText("Clear");
         btnClear.addActionListener(this::btnClearActionPerformed);
 
+        btnExit.setFont(new java.awt.Font("Helvetica Neue", 0, 15)); // NOI18N
         btnExit.setText("Exit");
         btnExit.addActionListener(this::btnExitActionPerformed);
 
@@ -97,42 +106,42 @@ public class LoginFrame extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(pnlHeader, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(80, 130, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(lblUserID)
                             .addComponent(lblPassword))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(txtUserID)
-                            .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(txtUserID, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 269, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(btnLogin)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnClear)
-                        .addGap(18, 18, 18)
-                        .addComponent(btnExit)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(25, 25, 25)
+                        .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(25, 25, 25)
+                        .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(80, 129, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(60, 60, 60)
+                .addGap(50, 50, 50)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblUserID)
                     .addComponent(txtUserID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(25, 25, 25)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblPassword)
                     .addComponent(pwdPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(25, 25, 25)
+                .addGap(40, 40, 40)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnLogin)
-                    .addComponent(btnClear)
-                    .addComponent(btnExit))
-                .addContainerGap(72, Short.MAX_VALUE))
+                    .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnExit, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(64, Short.MAX_VALUE))
         );
 
         pack();
@@ -155,7 +164,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 if (fields.length < 9) {
                     continue; // skip blank or broken lines
                 }
-                // user ID ignores case (stu001 = STU001), password must match exactly
+                // user ID ignores case (stu001 = STU001)
                 if (fields[0].equalsIgnoreCase(userID) && fields[1].equals(password)) {
                     if (!fields[8].equals("ACTIVE")) {
                         JOptionPane.showMessageDialog(this, "This account is inactive.");
