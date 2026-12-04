@@ -1,0 +1,2 @@
+RAT001|BKG002|STU002|INS002|4|Clear and patient|2026-11-21
+RAT002|BKG001|STU001|INS002|3|The instruction is not clear.|2026-12-04

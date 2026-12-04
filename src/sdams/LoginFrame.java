@@ -4,12 +4,11 @@
  */
 package sdams;
 
-import java.io.*;
+import sdams.util.*;
 import javax.swing.*;
+import sdams.model.*;
 
-/**
- * Login window. Checks the user ID and password against data/users.txt.
- */
+
 public class LoginFrame extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginFrame.class.getName());
@@ -157,27 +156,28 @@ public class LoginFrame extends javax.swing.JFrame {
         }
 
         // users.txt line: userID|password|name|gender|email|phone|address|role|status|dateJoined
-        try (BufferedReader reader = new BufferedReader(new FileReader("data/users.txt"))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] fields = line.split("\\|");
-                if (fields.length < 9) {
-                    continue; // skip blank or broken lines
-                }
-                // user ID ignores case (stu001 = STU001)
-                if (fields[0].equalsIgnoreCase(userID) && fields[1].equals(password)) {
-                    if (!fields[8].equals("ACTIVE")) {
-                        JOptionPane.showMessageDialog(this, "This account is inactive.");
-                        return;
-                    }
-                    new MenuFrame().setVisible(true);
-                    dispose();
+        for (String line : FileHandler.readLines("users.txt")) {
+            String[] fields = line.split("\\|");
+            if (fields.length < 9) {
+                continue; // skip broken lines
+            }
+
+            if (fields[0].equalsIgnoreCase(userID) && fields[1].equals(password)) {
+                if (!fields[8].equals("ACTIVE")) {
+                    JOptionPane.showMessageDialog(this, "This account is inactive.");
                     return;
                 }
+
+                User user = User.createUser(fields);
+                if (user == null) {
+                    JOptionPane.showMessageDialog(this, "The menu for this role is not ready yet.");
+                    return;
+                }
+                // each role opens its own menu (polymorphism)
+                user.createMenuFrame().setVisible(true);
+                dispose();
+                return;
             }
-        } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, "Could not read users.txt.", "Error", JOptionPane.ERROR_MESSAGE);
-            return;
         }
 
         JOptionPane.showMessageDialog(this, "Wrong user ID or password.", "Error", JOptionPane.ERROR_MESSAGE);
