@@ -40,6 +40,8 @@ public abstract class User {
      */
     public static User createUser(String[] fields) {
         switch (fields[7]) {
+            case "ADMIN":
+                return new Administrator(fields[0], fields[1], fields[2]);
             case "STUDENT":
                 return new Student(fields[0], fields[1], fields[2]);
             // Each teammate adds a case for their own role here, e.g.
